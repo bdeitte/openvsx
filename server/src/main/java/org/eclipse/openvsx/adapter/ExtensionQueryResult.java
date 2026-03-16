@@ -120,6 +120,7 @@ public record ExtensionQueryResult(List<ResultItem> results) {
                             PROP_DEPENDENCY,
                             PROP_EXTENSION_PACK,
                             PROP_ENGINE,
+                            PROP_POSITRON_ENGINE,
                             PROP_LOCALIZED_LANGUAGES,
                             PROP_BRANDING_COLOR,
                             PROP_BRANDING_THEME,
@@ -136,6 +137,7 @@ public record ExtensionQueryResult(List<ResultItem> results) {
         public static final String PROP_DEPENDENCY = "Microsoft.VisualStudio.Code.ExtensionDependencies";
         public static final String PROP_EXTENSION_PACK = "Microsoft.VisualStudio.Code.ExtensionPack";
         public static final String PROP_ENGINE = "Microsoft.VisualStudio.Code.Engine";
+        public static final String PROP_POSITRON_ENGINE = "Positron.Engine";
         public static final String PROP_LOCALIZED_LANGUAGES = "Microsoft.VisualStudio.Code.LocalizedLanguages";
         public static final String PROP_BRANDING_COLOR = "Microsoft.VisualStudio.Services.Branding.Color";
         public static final String PROP_BRANDING_THEME = "Microsoft.VisualStudio.Services.Branding.Theme";

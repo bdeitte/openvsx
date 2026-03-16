@@ -25,6 +25,9 @@
                     "key" : "Microsoft.VisualStudio.Code.Engine",
                     "value" : "^1.31.0"
                 }, {
+                    "key" : "Positron.Engine",
+                    "value" : "^2024.01.0"
+                }, {
                     "key" : "Microsoft.VisualStudio.Code.ExtensionDependencies",
                     "value" : ""
                 }, {
@@ -47,6 +50,9 @@
                 }, {
                     "key" : "Microsoft.VisualStudio.Code.Engine",
                     "value" : "^1.31.0"
+                }, {
+                    "key" : "Positron.Engine",
+                    "value" : "^2024.01.0"
                 }, {
                     "key" : "Microsoft.VisualStudio.Code.ExtensionDependencies",
                     "value" : ""

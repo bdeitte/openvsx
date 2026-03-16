@@ -492,6 +492,7 @@ public class LocalVSCodeService implements IVSCodeService {
             addQueryExtensionVersionProperty(properties, PROP_REPOSITORY, extVer.getRepository());
             addQueryExtensionVersionProperty(properties, PROP_SPONSOR_LINK, extVer.getSponsorLink());
             addQueryExtensionVersionProperty(properties, PROP_ENGINE, getVscodeEngine(extVer));
+            properties.addAll(getNonVscodeEngineProperties(extVer));
             var dependencies = String.join(",", extVer.getDependencies());
             addQueryExtensionVersionProperty(properties, PROP_DEPENDENCY, dependencies);
             var bundledExtensions = String.join(",", extVer.getBundledExtensions());
@@ -558,6 +559,20 @@ public class LocalVSCodeService implements IVSCodeService {
                 .findFirst()
                 .map(engine -> engine.substring("vscode@".length()))
                 .orElse(null);
+    }
+
+    private List<ExtensionQueryResult.Property> getNonVscodeEngineProperties(ExtensionVersion extVer) {
+        if (extVer.getEngines() == null)
+            return List.of();
+        return extVer.getEngines().stream()
+                .filter(engine -> !engine.startsWith("vscode@"))
+                .map(engine -> engine.split("@", 2))
+                .filter(parts -> parts.length == 2)
+                .map(parts -> new ExtensionQueryResult.Property(
+                        StringUtils.capitalize(parts[0]) + ".Engine",
+                        parts[1]
+                ))
+                .toList();
     }
 
     private boolean isWebExtension(ExtensionVersion extVer) {

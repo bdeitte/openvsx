@@ -102,7 +102,7 @@ public class LocalVSCodeServiceTest {
         extVersion.setTimestamp(LocalDateTime.parse("2000-01-01T10:00"));
         extVersion.setDisplayName("YAML");
         extVersion.setDescription("YAML Language Support");
-        extVersion.setEngines(List.of("vscode@^1.31.0"));
+        extVersion.setEngines(List.of("vscode@^1.31.0", "positron@^2024.01.0"));
         extVersion.setRepository("https://github.com/redhat-developer/vscode-yaml");
         extVersion.setDependencies(Collections.emptyList());
         extVersion.setBundledExtensions(Collections.emptyList());
